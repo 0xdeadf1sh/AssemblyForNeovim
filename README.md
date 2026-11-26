@@ -1,8 +1,14 @@
 # AssemblyForNeovim
 
-Shows the assembly for C, C++ and Rust code in a floating window.
+1. Shows the assembly for C, C++ and Rust code in a floating window.
 
 <https://github.com/user-attachments/assets/737170fb-f232-40c9-929a-52081067274d>
+
+2. Automatically re-orders structs to minimize waste.
+
+
+https://github.com/user-attachments/assets/f5f302b9-8973-419b-813b-24eaaaa8f1f3
+
 
 ## Install
 
