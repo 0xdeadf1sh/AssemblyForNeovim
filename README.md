@@ -23,5 +23,6 @@ lazy.nvim:
 - `<leader>a` in visual mode, or `:'<,'>Asm`: selected lines
 - The shortcut key can be changed by passing a new key value: `require("asm").setup({ key = "<leader>A" })`.
 - In the window: `+`/`-` change `-O` level, `R` reruns, `q` closes
+- `:SSort` inside a C/C++ struct reorders its fields by alignment to remove padding; `:'<,'>SSort` reorders only the selected fields. Sizes come from the compiler. Positional initializers (`{1, 2.0, 'c'}`) are not updated.
 
 Needs `cc`/`c++` or `rustc`/`cargo` on `PATH`. Uses `compile_commands.json` if it finds one.

@@ -86,6 +86,8 @@ local function cc_base(path, ft)
 		vim.fs.dirname(path)
 end
 
+M._cc_base = cc_base
+
 local x86 = {}
 
 local function targets_x86(probe, cwd)
@@ -405,6 +407,11 @@ function M.setup(opts)
 	vim.api.nvim_create_user_command("Asm", function(o)
 		M.show(o.line1, o.line2)
 	end, { range = true, desc = "Assembly for the selected lines" })
+
+	vim.api.nvim_create_user_command("SSort", function(o)
+		local r = o.range > 0
+		require("asm.unpad").run(r and o.line1 or nil, r and o.line2 or nil)
+	end, { range = true, desc = "Reorder struct fields to minimize padding" })
 
 	vim.keymap.set("x", key, ":Asm<CR>", { silent = true, desc = "[A]ssembly for selection" })
 	vim.keymap.set("n", key, function()
